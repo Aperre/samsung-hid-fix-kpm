@@ -15,7 +15,7 @@ suppresses two functions:
 The [`kernelsu-module/`](kernelsu-module/) directory provides a standalone
 KernelSU module backed by a tiny native ARM64 kprobe LKM (`samsung_hid_fix.ko`).
 It is built in CI against prebuilt Android GKI DDK images
-(`ghcr.io/ylarod/ddk-min`) — **no kernel source checkout or kernel compilation
+(`ghcr.io/ylarod/ddk-min`) — (we love em dashes) **no kernel source checkout or kernel compilation
 required** — and packaged into a universal multi-KMI GKI KernelSU ZIP.
 
 See [`kernelsu-module/README.md`](kernelsu-module/README.md) for installation,
