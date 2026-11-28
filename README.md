@@ -10,22 +10,21 @@ suppresses two functions:
 - `usb_reset_notify`
 - `make_suspend_current_event`
 
-## Native KernelSU module (no KPM)
+## KernelSU Module (no KPM)
 
-The `kernelsu-module/` directory contains a KernelSU package source and a
-native Linux kernel module. It skips the two functions at entry using native
-Kprobes and the ARM64 calling convention, rather than using the SukiSU/
-KernelPatch KPM API.
+The [`kernelsu-module/`](kernelsu-module/) directory provides a standalone
+KernelSU module backed by a tiny native ARM64 kprobe LKM (`samsung_hid_fix.ko`).
+It is built in CI against prebuilt Android GKI DDK images
+(`ghcr.io/ylarod/ddk-min`) — **no kernel source checkout or kernel compilation
+required** — and packaged into a universal multi-KMI GKI KernelSU ZIP.
 
-**Build against the exact target device kernel tree and configuration**; there
-is no universal prebuilt `.ko`. See
-[`kernelsu-module/README.md`](kernelsu-module/README.md) for requirements,
-build and installation instructions.
+See [`kernelsu-module/README.md`](kernelsu-module/README.md) for installation,
+local Docker DDK builds, and custom non-GKI kernel instructions.
 
-## Build
+## KPM Build (KernelPatch / SukiSU)
 
 ```sh
-git clone https://github.com/Aperre/samsung-hid-fix-kpm
+git clone --recursive https://github.com/Aperre/samsung-hid-fix-kpm
 cd samsung-hid-fix-kpm/
 make TARGET_COMPILE=aarch64-linux-gnu-
 ```

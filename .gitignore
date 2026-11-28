@@ -7,3 +7,6 @@ ssmon_guard.o
 Module.symvers
 modules.order
 .*.cmd
+*.zip
+dist/
+
