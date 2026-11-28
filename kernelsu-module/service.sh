@@ -22,7 +22,7 @@ fi
 KVER="$(uname -r)"
 MAJ="${KVER%%.*}"
 REST="${KVER#*.}"
-MIN="${REST%%[^0-9]*}"
+MIN="${REST%%[!0-9]*}"
 MAJMIN="${MAJ}.${MIN}"
 
 # Extract explicit GKI tag (e.g. android13 from 5.15.178-android13-8-...) if present.
@@ -30,7 +30,7 @@ EXACT_KMI=""
 case "$KVER" in
     *-android[0-9]*-*)
         AFTER="${KVER#*-android}"
-        GEN="${AFTER%%[^0-9]*}"
+        GEN="${AFTER%%[!0-9]*}"
         if [ -n "$GEN" ]; then
             EXACT_KMI="android${GEN}-${MAJMIN}"
         fi

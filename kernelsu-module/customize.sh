@@ -8,7 +8,7 @@ fi
 KVER="$(uname -r)"
 MAJMIN="${KVER%%.*}"
 REST="${KVER#*.}"
-MAJMIN="${MAJMIN}.${REST%%[^0-9]*}"
+MAJMIN="${MAJMIN}.${REST%%[!0-9]*}"
 
 ui_print "- Target kernel: $KVER (series $MAJMIN)"
 
